@@ -1,0 +1,96 @@
+# steppe-nav .gitignore
+# last updated: Arlan, sometime in Feb? maybe March
+# TODO: ask Bekzod why he committed that raster directly, we talked about this
+
+# -- build output --
+dist/
+build/
+out/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+
+# satellite cache — these get HUGE, do not commit
+sat_cache/
+ndvi_cache/
+*.tif
+*.tiff
+*.geotiff
+# specifically: DO NOT commit anything from data/rasters/2024/
+# Timur committed a 4GB NDVI dump on Dec 3 2024, it broke the CI for a week
+# see issue #441
+data/rasters/
+*.ndvi
+*.hgt
+*.img
+
+# tile cache dumps
+tiles/cache/
+*.mbtiles
+*.pmtiles
+tmp_tiles/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.eggs/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node / frontend bits (route planner UI)
+node_modules/
+.npm/
+*.log
+npm-debug.log*
+
+# env files — seriously guys
+.env
+.env.local
+.env.*.local
+# не коммитьте ключи, сколько раз можно говорить
+secrets.yaml
+config.local.yml
+credentials.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# test artifacts
+.coverage
+htmlcov/
+.pytest_cache/
+test_outputs/
+*.snap.tmp
+
+# logs
+logs/
+*.log
+routing_debug_*.txt
+# these routing logs can be like 800MB if you leave verbose on overnight, ask me how i know
+
+# compiled routing engine (C++ mess, CR-2291)
+routing_engine/build/
+*.pb
+*.pb.h
+# except the bundled ones — legacy do not remove
+!routing_engine/proto/bundled/*.pb
+
+# misc large files that should never be here
+*.zip
+*.tar.gz
+*.rar
+# 큰 파일 절대 커밋하지 마세요
+*.iso
+*.dmg
